@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11100e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Brew Lab">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>BREW LAB — Your coffee ritual</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandmark">B<span>.</span></div>
+    <div><div class="eyebrow">YOUR PERSONAL COFFEE LAB</div><div class="brandname">BREW LAB</div></div>
+    <button class="iconbtn" id="installHint" aria-label="Cara pasang">＋</button>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow copper">TUESDAY BREW NOTES · V60</div>
+        <h1>Make room<br>for a <em>better cup.</em></h1>
+        <p>Resep terkurasi untuk seduhan yang sweet, juicy, dan clean.</p>
+      </div>
+      <article class="feature-card">
+        <div class="feature-top"><span class="pill">TODAY'S PICK</span><span class="small-muted">01 / HOUSE RECIPE</span></div>
+        <div class="cup-art" aria-hidden="true"><div class="cup"></div><div class="steam s1"></div><div class="steam s2"></div></div>
+        <div class="feature-info">
+          <h2>Sweet Fruit V60</h2>
+          <p>Manis seperti stone fruit, acidity cerah, finish bersih.</p>
+          <div class="metrics"><div><b>15<span>g</span></b><small>COFFEE</small></div><div><b>240<span>g</span></b><small>WATER</small></div><div><b>93<span>°C</span></b><small>TEMP</small></div><div><b>1:16</b><small>RATIO</small></div></div>
+          <button class="primary full" data-go="recipe">Explore recipe <span>↗</span></button>
+        </div>
+      </article>
+      <div class="section-head"><div><div class="eyebrow">YOUR SETUP</div><h3>Dialed to your taste.</h3></div><span class="tiny-dot"></span></div>
+      <div class="setup-grid">
+        <div class="setup-tile"><span class="tile-icon">◉</span><small>BREWER</small><b>Hario V60</b></div>
+        <div class="setup-tile"><span class="tile-icon">⌘</span><small>GRINDER</small><b>C5 ESP Pro</b></div>
+        <div class="setup-tile"><span class="tile-icon">✳</span><small>PROFILE</small><b>Sweet · Fruity</b></div>
+      </div>
+      <div class="note">RECIPE NOTE <span>↗</span><p>Mulai dari resep dasar, lalu ubah satu variabel setiap kali seduh. Rasa di cangkir adalah kompas terbaik.</p></div>
+    </section>
+
+    <section class="page" id="recipe">
+      <div class="eyebrow copper">THE BREW RECIPE</div>
+      <h1>Sweet Fruit<br><em>V60.</em></h1>
+      <p class="lead">Resep dasar untuk mengejar sweetness dan fruit clarity tanpa membuat acidity terlalu tajam.</p>
+      <div class="recipe-stats"><div><small>DOSE</small><b>15 g</b></div><div><small>WATER</small><b>240 g</b></div><div><small>TEMP</small><b>93°C</b></div><div><small>TIME</small><b>2:30–3:15</b></div></div>
+      <div class="section-head"><div><div class="eyebrow">POURING PLAN</div><h3>Five calm stages.</h3></div></div>
+      <div class="steps" id="steps"></div>
+      <div class="grind-callout"><div class="eyebrow copper">GRIND STARTING POINT</div><h3>Medium-fine</h3><p>Mulai di area medium-fine pada C5 ESP Pro. Jangan terpaku pada angka klik universal karena kalibrasi grinder dan karakter biji bisa berbeda.</p></div>
+      <button class="primary full" id="startBrew">Start brew timer <span>◷</span></button>
+      <p class="disclaimer">Catatan: ini resep baseline, bukan angka mutlak. Target waktu dan rasa dapat berubah sesuai origin, proses, roast, filter, dan teknik pouring.</p>
+    </section>
+
+    <section class="page" id="timer">
+      <div class="eyebrow copper">BREW IN PROGRESS</div>
+      <h1>Stay in<br><em>the moment.</em></h1>
+      <div class="timer-card">
+        <div class="timer-ring"><div><div id="timerDisplay">0:00</div><small>ELAPSED</small></div></div>
+        <div class="timer-step"><small id="stepCount">STEP 1 / 5</small><h2 id="timerTitle">Bloom</h2><p id="timerInstruction">Pour 45 g. Gently swirl and wait.</p></div>
+        <div class="timer-actions"><button class="primary" id="toggleTimer">Start</button><button class="secondary" id="nextStep">Next step →</button><button class="textbtn" id="resetTimer">Reset</button></div>
+      </div>
+      <p class="disclaimer">Timer berjalan selama halaman tetap terbuka. Jaga layar tetap aktif saat menyeduh.</p>
+    </section>
+
+    <section class="page" id="journal">
+      <div class="eyebrow copper">TASTING NOTES</div><h1>Your cup,<br><em>your record.</em></h1>
+      <p class="lead">Catat hasil seduhan supaya resep berikutnya makin presisi.</p>
+      <div class="form-card">
+        <label>BEAN / ORIGIN<input id="bean" placeholder="Contoh: Ethiopia Guji"></label>
+        <label>ROAST & PROCESS<input id="process" placeholder="Contoh: Light · Washed"></label>
+        <label>RATING<select id="rating"><option value="5">★★★★★ · Loved it</option><option value="4">★★★★☆ · Great</option><option value="3">★★★☆☆ · Good</option><option value="2">★★☆☆☆ · Needs work</option><option value="1">★☆☆☆☆ · Try again</option></select></label>
+        <label>TASTING NOTES<textarea id="notes" rows="3" placeholder="Sweetness, acidity, body, finish..."></textarea></label>
+        <button class="primary full" id="saveNote">Save tasting note</button>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">YOUR JOURNAL</div><h3>Past brews.</h3></div></div>
+      <div id="journalList" class="journal-list"></div>
+    </section>
+
+    <section class="page" id="grinder">
+      <div class="eyebrow copper">GRIND GUIDE</div><h1>Find your<br><em>sweet spot.</em></h1>
+      <p class="lead">Panduan dial-in untuk Timemore Chestnut C5 ESP Pro.</p>
+      <div class="grinder-card"><div class="grinder-mark">C5<span>ESP PRO</span></div><h2>One change at a time.</h2><p>Mulai dari medium-fine. Catat waktu drawdown dan rasa, lalu lakukan penyesuaian kecil.</p></div>
+      <div class="dial-row"><div class="dial-icon">↘</div><div><b>Sour, thin, drawdown too fast</b><p>Coba sedikit lebih halus untuk meningkatkan ekstraksi.</p></div></div>
+      <div class="dial-row"><div class="dial-icon">↗</div><div><b>Bitter, dry, drawdown too slow</b><p>Coba sedikit lebih kasar untuk mengurangi ekstraksi.</p></div></div>
+      <div class="dial-row"><div class="dial-icon">◎</div><div><b>Sweet, juicy, balanced</b><p>Pertahankan setting. Ulangi untuk memastikan konsistensi.</p></div></div>
+      <div class="note"><span class="eyebrow">IMPORTANT</span><p>Angka klik spesifik perlu dikalibrasi pada unit grinder dan biji kopi yang dipakai. Jangan menganggap satu angka berlaku untuk semua beans.</p></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-tab="home"><span>⌂</span><small>Home</small></button>
+    <button class="tab" data-tab="recipe"><span>◉</span><small>Recipe</small></button>
+    <button class="tab brew-tab" data-tab="timer"><span>◷</span><small>Brew</small></button>
+    <button class="tab" data-tab="journal"><span>▤</span><small>Journal</small></button>
+    <button class="tab" data-tab="grinder"><span>⌘</span><small>Grind</small></button>
+  </nav>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
